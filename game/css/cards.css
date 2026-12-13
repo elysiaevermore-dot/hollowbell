@@ -1,0 +1,98 @@
+/* The card face: frame by type, cost gem, tone badge, art, name, type line and rules text. */
+
+.card {
+  --x: 0px; --y: 0px; --r: 0deg; --s: 1; --lift: 0px;
+  position: absolute; left: 0; top: 0; width: 150px; height: 210px; border-radius: 12px; cursor: pointer;
+  transform: translate(var(--x), calc(var(--y) + var(--lift))) rotate(var(--r)) scale(var(--s));
+  transition: transform .22s cubic-bezier(.2,.9,.3,1.25), box-shadow .15s, filter .15s, opacity .25s;
+  box-shadow: 0 6px 14px #000c;
+  --frame: #7a5a3a; --frame-hi: #c8925a; --face: #2a2026;
+}
+.card.type-attack { --frame: #8a3a2a; --frame-hi: #e0805a; --face: #2c1c1c; }
+.card.type-skill { --frame: #2f5070; --frame-hi: #7ab0e0; --face: #18222e; }
+.card.type-hymn { --frame: #7a6420; --frame-hi: #f0d070; --face: #2a2414; }
+.card.type-curse { --frame: #4a2a5a; --frame-hi: #a070c0; --face: #1e1424; }
+.card-frame {
+  position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, var(--frame-hi), var(--frame) 30%, var(--frame) 70%, #000 140%);
+  padding: 5px;
+}
+.card-frame::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 8px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #0008, inset 0 0 0 2px #ffffff22;
+}
+.card-art {
+  position: absolute; left: 7px; right: 7px; top: 30px; height: 82px; border-radius: 6px 6px 2px 2px;
+  display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--art) 35%, transparent), transparent 70%),
+    repeating-linear-gradient(45deg, #ffffff07 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, var(--art-dark), #0c0a10);
+  border: 1px solid #000a;
+}
+.card-art .glyph { filter: drop-shadow(0 3px 4px #000c) drop-shadow(0 0 10px color-mix(in srgb, var(--art) 50%, transparent)); }
+.card-name {
+  position: absolute; left: 33px; right: 6px; top: 7px; height: 21px; line-height: 21px;
+  font-size: 13.5px; font-weight: 700; text-align: center; color: #fff4dc; white-space: nowrap; overflow: hidden;
+  text-shadow: 0 1px 2px #000;
+}
+.card.upgraded .card-name { color: #9fff9a; }
+.card-cost {
+  position: absolute; left: -3px; top: -3px; width: 36px; height: 36px; border-radius: 50%; z-index: 2;
+  display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #d9952a 45%, #7a4a10); border: 2px solid #2a1a08;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000; box-shadow: 0 2px 6px #000a;
+}
+.card-tone {
+  position: absolute; right: 9px; top: 96px; z-index: 2; display: flex; align-items: center; gap: 2px;
+  padding: 1px 7px 1px 4px; border-radius: 9px; background: var(--tone); color: #10131a;
+  font-size: 11px; font-weight: 700; box-shadow: 0 1px 4px #000a;
+}
+.card-type {
+  position: absolute; left: 7px; right: 7px; top: 114px; height: 16px; line-height: 16px; text-align: center;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #f4e6c8; background: #00000059;
+}
+.gem { display: inline-block; width: 7px; height: 7px; transform: rotate(45deg) translateY(-1px); margin-left: 4px; }
+.gem.common { background: #c8c0b0; }
+.gem.uncommon { background: #5ab0ff; }
+.gem.rare { background: #ffc83a; box-shadow: 0 0 6px #ffc83a; }
+.card-text {
+  position: absolute; left: 7px; right: 7px; top: 132px; bottom: 7px; padding: 6px 6px; border-radius: 2px 2px 6px 6px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 13px; line-height: 1.28; color: #2a1e12; background: linear-gradient(180deg, #efe2c2, #d8c49a);
+  box-shadow: inset 0 1px 4px #0006;
+}
+.card-text .kw { color: #7a3a0a; }
+.card-text .num { font-size: 15px; color: #1a1008; }
+.card-text .num.up { color: #1a7a20; }
+.card-text .num.down { color: #b02a1a; }
+.card-key {
+  position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); z-index: 3;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; line-height: 20px; text-align: center;
+  font: 700 12px/20px Consolas, monospace; background: #15121a; border: 1px solid #8a7a5a; color: #f0e0c0;
+}
+.card.tone-L .card-frame { box-shadow: inset 0 -3px 0 #6f86ff; }
+.card.tone-M .card-frame { box-shadow: inset 0 -3px 0 #f0b043; }
+.card.tone-H .card-frame { box-shadow: inset 0 -3px 0 #47e0cc; }
+
+/* in hand */
+.hand .card:hover:not(.leaving):not(.dragging), .hand .card.selected {
+  --lift: -78px; --r: 0deg !important; --s: 1.16; z-index: 50 !important;
+  box-shadow: 0 0 0 3px #f0c060, 0 16px 30px #000d;
+}
+.hand .card:hover:not(.leaving):not(.dragging) { transform: translate(var(--x), calc(var(--y) - 78px)) rotate(0deg) scale(1.16); }
+.hand .card.selected { transform: translate(var(--x), calc(var(--y) - 92px)) rotate(0deg) scale(1.16); box-shadow: 0 0 0 4px #fff0b0, 0 0 26px #f0c060, 0 16px 30px #000d; }
+.hand .card.dragging { transition: transform .05s linear; z-index: 80 !important; box-shadow: 0 0 0 3px #fff0b0, 0 20px 40px #000; }
+.hand .card.unplayable { filter: saturate(.35) brightness(.72); }
+.hand .card.unplayable .card-cost { background: radial-gradient(circle at 35% 30%, #d0a0a0, #8a3a3a 50%, #3a1010); }
+.hand .card.chord-ready:not(.unplayable) { box-shadow: 0 0 0 2px #fff6, 0 0 16px #ffe08a99, 0 6px 14px #000c; }
+.hand .card.resonant-ready:not(.unplayable)::before {
+  content: "Resonant"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); z-index: 4;
+  padding: 1px 8px; border-radius: 8px; background: #0d3a36; border: 1px solid #47e0cc; color: #7ff0e0;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+}
+.hand .card.leaving { pointer-events: none; opacity: 0; transition: transform .26s ease-in, opacity .3s ease-in .1s; }
+.hand .card.drawing { transition: none; opacity: .2; }
+.card.denied { animation: deny .35s; }
+@keyframes deny { 0%,100% { margin-left: 0; } 25% { margin-left: -8px; } 75% { margin-left: 8px; } }
+.card-name.long { font-size: 11.5px; letter-spacing: -.2px; }
